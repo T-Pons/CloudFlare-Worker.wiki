@@ -1,6 +1,6 @@
-H1.CloudFlareのworkerを作ってみる。
+h1.CloudFlareのworkerを作ってみる。
 
-H2.仮動作
+h2.仮動作
 [[Ver 1]]
 p.これはNotionを自分のサイトに表示させるサンプルを動かしただけ。
 p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
@@ -10,14 +10,14 @@ p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
 
 
 
-H1.各種サンプル
+h1.各種サンプル
 
 [[HTMLRewriter]]
 url書き換えのサンプル
 HTMLRewriterの使い方
 
-H1.記法のメモ
+h1.記法のメモ
 
 *引用はpreで囲う
 *箇条書きは、アスタリスク
-*見出しは H数字dot
+*見出しは h数字dot (小文字固定！？)
