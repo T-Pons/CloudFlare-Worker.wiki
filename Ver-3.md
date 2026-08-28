@@ -11,10 +11,7 @@ p.まぁ見てのとおり。
   */
 
 const MY_DOMAIN = "tachikawa-nsk.tokyo"
-/* const START_PAGE = "http://tachikawa413.starfree.jp/modx/" */
 const START_PAGE = "https://lit.link/1426c5c6-c218-4fc8-8663-afaba1ef63c5"
-const DISQUS_SHORTNAME = "Tachikawa_Nishiki"
-/* const SITE_ALL = "http://tachikawa413.starfree.jp/modx/" */ 
 const SITE_ALL = "https://lit.link/" 
 const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
 
