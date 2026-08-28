@@ -1,17 +1,22 @@
 h1. CloudFlareのworkerを作ってみる。
 
-h2. 仮動作
+h2. 仮動作の最初のVer 1
 ***
-[[Ver 1]]
 p.これはNotionを自分のサイトに表示させるサンプルを動かしただけ。
 p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
+[[Ver 1]]
+
 
 *表示は動作した。今まで苦戦してたの何？
 *cssとか動作せん。相対URLでincludeしてるなぁ。
 
 ***
+
+h2. Ver2 サイトのBaseを細工する。 
+p.サイトのURLのBase部分を細工した。相対パスの起点になるため、pathname部分は分けないと狂う。
+呼び出す側がpathname付きで呼べばOK。
+
 [[Ver 2]]
-p.サイトのBaseを細工する。
 <pre>
 const SITE_ALL = "https://lit.link/" 
 const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
@@ -20,12 +25,13 @@ const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
 p.呼ぶときに。https://worker名.自ドメイン/1426c5c6-c218-4fc8-8663-afaba1ef63c5見たいに呼び出すだけ。
 
 
-p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
-
-*表示は動作した。今まで苦戦してたの何？
-*cssとか動作せん。相対URLでincludeしてるなぁ。
-
 ***
+h2. Ver3 pathname無の場合の動作を追加。
+
+[[Ver 3]]
+
+p.カラ文字列''　で判定したら詰んだ。仕様は要確認だな。
+
 
 
 h1. 各種サンプル
