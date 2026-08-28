@@ -15,3 +15,9 @@ H1.各種サンプル
 [[HTMLRewriter]]
 url書き換えのサンプル
 HTMLRewriterの使い方
+
+H1.記法のメモ
+
+*引用はpreで囲う
+*箇条書きは、アスタリスク
+*見出しは H数字dot
