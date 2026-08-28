@@ -3,6 +3,16 @@ H1.Ver1はlit.linkの転送
 とりあえず、worker作って動作。
 lit.linkを自domainで表示させる
 
+もともとは Notionを自分のサイトに表示させるサンプル。
+
+URLは固定で lit.linkを引っ張って(fetch)してるだけ。
+設定とか全部ちゃんと行った。ナガラじゃダメで、設定抜けが発生する。
+やっぱり本気でやらないとな。
+
+* やることやったらアッサリ動作した。今まで苦戦してたの何？
+* cssとか動作せん。相対URLでincludeしてるなぁ。
+
+<pre>
 /**
   自作の怪しい Cloudflare Workers
   スターサーバーfree時代のサイトを、
@@ -98,3 +108,4 @@ $(document).ready(function() {
 */
 
 /* EOL  */
+</pre>
