@@ -1,6 +1,7 @@
 h1. CloudFlareのworkerを作ってみる。
 
 h2. 仮動作
+***
 [[Ver 1]]
 p.これはNotionを自分のサイトに表示させるサンプルを動かしただけ。
 p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
@@ -9,6 +10,23 @@ p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
 *cssとか動作せん。相対URLでincludeしてるなぁ。
 
 ***
+[[Ver 2]]
+p.サイトのBaseを細工する。
+<pre>
+const SITE_ALL = "https://lit.link/" 
+const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
+</pre>
+と分けた。
+p.呼ぶときに。https://worker名.自ドメイン/1426c5c6-c218-4fc8-8663-afaba1ef63c5見たいに呼び出すだけ。
+
+
+p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
+
+*表示は動作した。今まで苦戦してたの何？
+*cssとか動作せん。相対URLでincludeしてるなぁ。
+
+***
+
 
 h1. 各種サンプル
  
