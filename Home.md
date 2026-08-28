@@ -7,3 +7,11 @@ p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
 
 *表示は動作した。今まで苦戦してたの何？
 *cssとか動作せん。相対URLでincludeしてるなぁ。
+
+
+
+H1.各種サンプル
+
+[[HTMLRewriter]]
+url書き換えのサンプル
+HTMLRewriterの使い方
