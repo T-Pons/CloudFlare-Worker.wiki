@@ -40,6 +40,9 @@ h1. 各種サンプル
 url書き換えのサンプル
 HTMLRewriterの使い方
 ***
+[[workerVPC]]
+tunnnel先のサービスの使い方。
+
 ***
 ***
 h1. 記法のメモ
