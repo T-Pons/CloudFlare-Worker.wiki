@@ -1,5 +1,32 @@
-h1. Ver2
-p.これは、htmlの中が相対パスになっていたため対処。
+h1. Ver2　表示がおかしい
+
+サイトの表示自体は達成するも、CSSが効いてない感じ。
+
+htmlの中が相対パスになっていたっぽい。
+
+* 当初、URLを全書き換えしようと苦戦。
+* 当然うまくいかん。そもそも行が増えてsyntax error 止まらん
+* あ、サイトのBaseURLを勘違いしてね？ 
+
+
+<pre>
+const SITE_ALL = "https://lit.link/" 
+const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
+</pre>
+と分けたら、あっさりcssや画像類など、問題なく読み込む。
+
+ただし、呼び出す側がpathname付きで呼ぶ必要はある。
+<pre>
+https://<サービス名>.<自domain>/<lit.linkの自ページID>
+ こんなの=1426c5c6-c218-4fc8-8663-afaba1ef63c5
+</pre>
+で表示する必要は発生した。
+
+コーディングとしては
+
+* requestの、URLを利用して、 javascriptの URLオブジェクト生成。
+* pathname部分は分けないと狂う。
+* fetchのパラメータで、${SITE_ALL}/${url.pathname} ってやればOK。
 
 <pre>
 
