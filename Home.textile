@@ -1,6 +1,6 @@
-h1.CloudFlareのworkerを作ってみる。
+h1. CloudFlareのworkerを作ってみる。
 
-h2.仮動作
+h2. 仮動作
 [[Ver 1]]
 p.これはNotionを自分のサイトに表示させるサンプルを動かしただけ。
 p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
@@ -8,18 +8,22 @@ p.URLは固定で lit.linkを引っ張って(fetch)してるだけ。
 *表示は動作した。今まで苦戦してたの何？
 *cssとか動作せん。相対URLでincludeしてるなぁ。
 
+***
 
-
-h1.各種サンプル
-
+h1. 各種サンプル
+ 
 [[HTMLRewriter]]
 url書き換えのサンプル
 HTMLRewriterの使い方
-
-h1.記法のメモ
+***
+***
+***
+h1. 記法のメモ
 
 *引用はpreで囲う
 *箇条書きは、アスタリスク 数字付きは# 三個まで重ねる！？
 *見出しは h数字dot (小文字固定！？)
 *段落は p
+
+
 
