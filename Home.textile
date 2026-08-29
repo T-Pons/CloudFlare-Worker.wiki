@@ -30,7 +30,9 @@ h2. worker VPC から pagesを利用する試験
 ***
 ***
 h1. 各種サンプル
- 
+[[sample/HTMLRewriter]]
+[[sample/workerVPC]]
+
 [[HTMLRewriter]]
 url書き換えのサンプル
 HTMLRewriterの使い方
