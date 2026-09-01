@@ -30,6 +30,12 @@ h2. HTMLRewriterの試験
 
 その際、BASEタグを差し替えて動作を見る。
 
+引っかかるのが、HTMLRewriterが、データを触る形ではなく、
+Eventで動作する形なこと。
+
+ハンドラーとして登録しといて、fetch中に呼び出させる。
+
+
 * [[Rewrite V1]]  HTMLRewriterのサンプルのまま。URLだけ差し替え
 
 * [[Rewrite V2]] 
