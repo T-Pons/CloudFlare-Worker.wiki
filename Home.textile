@@ -25,6 +25,15 @@ h2. worker VPCの試験
 バインディングの詳細はV2の中を見るよろし。
 faviconも配置したら、worker経由だと動作OKで、tunnelだとダメっぽ。謎。
 
+h2. HTMLRewriterの試験
+外部(VPCではなく普通のサイト)を、workerで表示させてみる。
+
+その際、BASEタグを差し替えて動作を見る。
+
+* [[Rewrite V1]]  HTMLRewriterのサンプルのまま。URLだけ差し替え
+
+* [[Rewrite V2]] 
+
 h2. worker VPC から pagesを利用する試験
 
 ***
