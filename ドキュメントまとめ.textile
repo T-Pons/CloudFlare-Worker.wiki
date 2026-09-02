@@ -1,7 +1,7 @@
 h1. ドキュメント類
 
 h2. 本家
-(cloudflare Docs)[https://developers.cloudflare.com/] 英語だが、一番あつまっとる。基本
+cloudflare Docs:"https://developers.cloudflare.com/"   英語だが、一番あつまっとる。基本
 
 
 h2. 自分でまとめ
