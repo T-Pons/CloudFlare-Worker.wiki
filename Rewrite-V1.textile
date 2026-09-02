@@ -1,18 +1,143 @@
 H1.Rewrite利用の Ver1
 
-とりあえず、worker作る。
+とりあえず、動作するworker作る。
+h2.HTMLRewriterに癖がある。
+
+ストリーム処理なので、ハンドラー作って登録していく。
+
+サンプルに多いのは その場で無名のハンドラー作ってしまうタイプ。
+しかし、複数種類の書き換えとか、実務的には「発生する方が普通」。
+
+さらにcssとか javascriptとか、内容に合わせて処理を変えたいとか普通じゃね？
+responsの POSTや GETやらで、動作変えたいよね。ユーザーのエージェントで動作変えたりしたいよね、etc
+色々やりたい事がある。かつある程度決まってる。
+
+それなら、全部まとめて使えるベースになるworker作っちゃえ！と。
 
 <pre>
-/**
-  自作の怪しい Cloudflare Workers
-  スターサーバーfree時代のサイトを、
-  CloudFlare経由でhttpsで公開する試験。
-  # 本当はnotionの転送スクリプトをイジって見てるだけ。
-  これで動いたら、超楽勝なんだが、なぜか404とか出るし
+/*
+ HTMLRewriterを利用する。
+*/
 
-  URLをlit.linkに変更。そしたら何故か動いた。
-  ただしcssが相対パスになってるのを治す必要あり？
+const SERVER_PATH="https://cf363068.cloudfree.jp/modx/"
+const REWRITE_PATH='https://rewrite.tachikawa-nsk.site/'
+ // http://cf363068.cloudfree.jp/modx/
 
-  */
+
+
+export default {
+  async fetch(request, env, ctx) {
+    let F = new my_fetch();
+	  let url = new URL(request.url);
+	  var callpathname ="";
+
+    // domain名だけの場合、自分のURLに強制追加.
+    // 仕様的に から文字列 '' や nullではなく、'/'になるらしい。
+    if (url.pathname=='/' ) {
+  		//console.log('no path\n');
+	    callpathname="/1"; // callpathname="/index.html";
+	  }else{
+  	  //console.log('normal path\n');
+	    callpathname=url.pathname;
+	  }
+    /*
+    URL書き換えとかはこの場所で実施 
+ 	   requestUrl.toString().replace( 'modx.', 'cdn.' );
+	   requestUrl.toString().replace( 'www.',  'cdn.' );
+    */
+
+    /*
+    VPCの場合は envの binding名で fetchする。
+  	console.log(SERVER_PATH+callpathname+'\n');
+    let res  = await env.wwwbind.fetch(SERVER_PATH+callpathname);
+	  return res;
+   */
+
+    /*
+    let response = await fetch(`${SERVER_PATH}/${url.pathname}`, {
+      body: request.body, // must match 'Content-Type' header
+      headers: request.headers,
+      method: request.method, // *GET, POST, PUT, DELETE, etc.
+    }) ;
+    */
+  let response = await fetch(`${SERVER_PATH}/${url.pathname}`) ;
+    //response = new Response(response.body, response);
+    // request の種類で挙動変える場合。現行ではGetのみ？
+    console.log("Response for "+response.method+"\n");
+		if (     response.method === "POST") {
+ 			return new Response("Response for POST");
+		}else if(response.method === "PUT"){
+			return new Response("Response for PUT");
+    }else if(response.method === "DELETE"){
+			return new Response("Response for DELETE");
+    }
+
+    // request Headerでコンテンツ種類を見る
+    const content_type = response.headers.get("Content-Type");
+    console.log("[headers.values]"+content_type+"\n");
+   // content  の種類で挙動変える場合。現行ではGetのみ？
+   /* 
+    text/html 基本にして最重要
+    text/javascript
+    text/css
+    application/rss+xml (規格的にはこいつ。)
+    text/xml
+    text/rss+xml
+    application/rdf+xml
+    application/atom+xml
+    text/xml
+    */
+    if( content_type.includes("text/html") != -1 ){
+      console.log("[content_type]text/html\n");
+      return F.my_fetch_rewrite(response);      
+    }else if(content_type.includes("text/css") != -1){
+      console.log("[content_type]text/css\n");
+      return F.my_fetch_plane(response);      
+    }else if(content_type.includes("application/json") != -1){
+      console.log("[content_type]application/json\n");
+      return F.my_fetch_plane(response);    
+    }else if(content_type.includes("application/rss+xml") != -1){
+      console.log("[content_type]application/rss+xml\n");
+      return F.my_fetch_plane(response);    
+    }else{
+      console.log("[content_type]other\n");
+      return F.my_fetch_plane(response);   
+    }
+  }
+}/* end of class extend */
+
+class my_fetch {
+  constructor() {  }
+  my_fetch_plane(request) {
+    return fetch(request);
+  }
+/* base書き換えハンドラ
+  <base href=“https://example.com/” > 型なので
+  強制的にurlを差し替える。
+  末尾の「/」がミソなので忘れない
+*/
+
+  my_fetch_rewrite(request) {
+    const response = fetch(request);
+
+    // ハンドラーを生成して登録
+    const BASEHandler = new baseHandler();
+    let rewriter = new HTMLRewriter();
+
+    // 複数ハンドラを、onで繋いて、複数変更可能。
+    // 順序は要試験？
+	  return rewriter.on("base", BASEHandler).transform(request);
+  }
+} /* end of class my_fetch  */
+
+class baseHandler {
+  constructor() { }
+  element(el) {
+    if(el.tagName === 'base'){
+      this.srcUrl = el.getAttribute('href') ;
+      el.setAttribute('href',REWRITE_PATH)
+    }
+  }
+}/* end of class handler */
 
 </pre>
