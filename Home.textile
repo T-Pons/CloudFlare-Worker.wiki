@@ -1,5 +1,8 @@
 h1. CloudFlareのworkerを作ってみる。
 
+h2. ドキュメントというか、メモ
+[[ドキュメントまとめ]]
+
 h2. 仮動作の最初のVer 1
 
 p. lit.linkを自分のdomainとして表示する。
