@@ -1,0 +1,18 @@
+H1.Rewrite利用の Ver1
+
+とりあえず、worker作る。
+
+<pre>
+/**
+  自作の怪しい Cloudflare Workers
+  スターサーバーfree時代のサイトを、
+  CloudFlare経由でhttpsで公開する試験。
+  # 本当はnotionの転送スクリプトをイジって見てるだけ。
+  これで動いたら、超楽勝なんだが、なぜか404とか出るし
+
+  URLをlit.linkに変更。そしたら何故か動いた。
+  ただしcssが相対パスになってるのを治す必要あり？
+
+  */
+
+</pre>
