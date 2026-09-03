@@ -1,12 +1,13 @@
 <hr>
 [[Home]] topに戻る
 <hr>
-h2. workerの開発
+*workerの開発*
 [[Ver 3]] とりあえずworker稼働。
  取りに行くurlを書き換える動作も成功
 [[VPC V2]] worker VPC動作。
  tunnel先のサービスとの接続に成功
 <hr>
+*HTMLの変更 今後のworkerの基本*
 [[Rewrite V1]] HTMLRewriter
  今後のworkerのベースにする予定。以下の機能の試験も
 * リクエストのGET/POSTなどで動作切り替え
@@ -15,7 +16,7 @@ h2. workerの開発
 ** html/text のときだけ、内容に細工する
 * エラーで動作切り替え
 <hr>
-h2. 今後やりたい
+*今後やりたい*
 * 複数ソース。ex:SSGをpagesやキャッシュへ見に行って、なかったら元サイトへ
 * 画像などメディアをKVかR2に複製してキャッシュ
 <hr>
