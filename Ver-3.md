@@ -18,7 +18,7 @@ h1. Ver3 pathname無しの場合の処理追加。
   3)ログは外す。
   */
 
-const MY_DOMAIN = "tachikawa-nsk.tokyo"
+const MY_DOMAIN = "tachikawa-nsk.site"
 const START_PAGE = "https://lit.link/1426c5c6-c218-4fc8-8663-afaba1ef63c5"
 const SITE_ALL = "https://lit.link/" 
 const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
