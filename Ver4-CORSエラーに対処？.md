@@ -8,7 +8,7 @@
 
 の三点の変更で稼働した。
 
-h2. CORSエラーに対処
+## CORSエラーに対処
 response.headers.set("Access-Control-Allow-Origin", "*");　でむりやり後から追加をしたい。
 ところが、「Can't modify immutable headers.」が乱発される。
 
@@ -21,13 +21,13 @@ response.headers.set("Access-Control-Allow-Origin", "*");　でむりやり後�
 
 知らないとハマるね。
 
-h2. 呼び出し側に、CSP を追加。
+## 呼び出し側に、CSP を追加。
 これは簡単。htmlレベルで、
 <meta http-equiv="content-security-policy" content="child-src 'self' https://*.tachikawa-nsk.site/; " /> 
 追加すればよい。
 
 
-h2. X-Frame-Options の強制削除
+## X-Frame-Options の強制削除
 「iframeで使って欲しく無い」ってヘッダディレクティブ。
 しかし古いブラウザとかでは無視する(というか、昔は無かった機能)なので、中途半端ではある。
 
