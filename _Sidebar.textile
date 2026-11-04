@@ -2,6 +2,8 @@
 [[Home]] topに戻る
 <hr>
 *workerの開発*
+[[Ver4 CORSエラーに対処？]] iframe埋め込み表示も成功。
+いちおう完成か？
 [[Ver 3]] とりあえずworker稼働。
  取りに行くurlを書き換える動作も成功
 [[VPC V2]] worker VPC動作。
