@@ -37,7 +37,7 @@ function handleOptions(request) {
   } else {
     // Handle standard OPTIONS request.
     var response3 = new Response(null, {headers: { "Allow": "GET, HEAD, POST, PUT, OPTIONS", }, });
-    responsee.headers.set("Access-Control-Allow-Origin", "*");　
+    response3.headers.set("Access-Control-Allow-Origin", "*");　
     return response3;
   }
 }
