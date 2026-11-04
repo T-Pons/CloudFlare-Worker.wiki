@@ -28,6 +28,16 @@ https://<サービス名>.<自domain>/<lit.linkの自ページID>
 * pathname部分は分けないと狂う。
 * fetchのパラメータで、${SITE_ALL}/${url.pathname} ってやればOK。
 
+もう一つ変更点。
+* 旧式の await fetch 型のアクセスから、
+* 新型の addEventListener("fetch", (event) => 
+へ変更。
+
+それぞれ 「Module Worker」「Service Worker」という名前らしい。
+Service 型のほうは、外部環境(バインディングなど、通信の設定)を引き継げるため、実質は server worker 一択。
+
+VPCのworker作っててハマった。古いドキュメントやサンプルが転がってるため、騙されたという。
+
 <pre>
 
 const MY_DOMAIN = "tachikawa-nsk.tokyo"
