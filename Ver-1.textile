@@ -1,4 +1,4 @@
-H1.Ver1はlit.linkの転送
+h1. Ver1はlit.linkの転送
 
 とりあえず、worker作って動作。
 lit.linkを自domainで表示させる
