@@ -34,11 +34,13 @@ function handleOptions(request) {
     // Handle CORS pre-flight request.
     let response2 = new Response(null, {headers: corsHeaders })
     response2.headers.set("Access-Control-Allow-Origin", "*")
+    response2.headers.delete("X-Frame-Options")
     return response2
   } else {
     // Handle standard OPTIONS request.
     let response3 = new Response(null, {headers: { "Allow": "GET, HEAD, POST, PUT, OPTIONS", }, })
     response3.headers.set("Access-Control-Allow-Origin", "*")
+    response3.headers.delete("X-Frame-Options")
     return response3
   }
 }
@@ -61,6 +63,7 @@ async function fetchAndApply(request) {
     })
     response5 = new Response(response4.body, response4)
     response5.headers.set("Access-Control-Allow-Origin", "*")
+    response5.headers.delete("X-Frame-Options")
     return response5
   } else {
     response4 = await fetch(`${SITE_ALL}/${url.pathname}`, {
@@ -72,6 +75,7 @@ async function fetchAndApply(request) {
     // URLの書き換え。
   }
   response5.headers.set("Access-Control-Allow-Origin", "*")
+  response5.headers.delete("X-Frame-Options")
   return response5
 }
 
