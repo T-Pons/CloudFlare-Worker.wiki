@@ -1,7 +1,44 @@
-h1. Ver4 CORSエラーに対処
+h1. Ver4 が完成
 
-response.headers.set("Access-Control-Allow-Origin", "*");　でむりやり後から追加？
+最終的に、iframe で読み込みが可能な版となった。
 
+* 変更点1 CORSエラーに対処
+* 変更点2 呼び出し側に、CSP を追加。
+* 変更点3 X-Frame-Options の強制削除
+
+の三点の変更で稼働した。
+
+h2. CORSエラーに対処
+response.headers.set("Access-Control-Allow-Origin", "*");　でむりやり後から追加をしたい。
+ところが、「Can't modify immutable headers.」が乱発される。
+
+どうも、Cloudflareの中の仕様で、request.headers を変更できないらしい。
+
+たしかにサンプルのコードでも、みんな constで使ってる。 letやvarにしてもダメ。
+これは、awaitの非同期アクセスが絡むため、途中で変更できないようにしてるみたい。
+
+なので、わざわざ「new Response」してから、中身を編集する。
+
+知らないとハマるね。
+
+h2. 呼び出し側に、CSP を追加。
+これは簡単。htmlレベルで、
+<meta http-equiv="content-security-policy" content="child-src 'self' https://*.tachikawa-nsk.site/; " /> 
+追加すればよい。
+
+
+h2. X-Frame-Options の強制削除
+「iframeで使って欲しく無い」ってヘッダディレクティブ。
+しかし古いブラウザとかでは無視する(というか、昔は無かった機能)なので、中途半端ではある。
+
+でも、モダンブラウザでは対応してるため、対処は必要。
+
+
+***
+
+とりあえず、lit.linkを転送して、自ドメイン名義で表示できて、iframeに埋め込めるぐらいにはなった。
+
+***
 <pre>
 /*
   Lit.Link 自domain公開用の Cloudflare Workers
