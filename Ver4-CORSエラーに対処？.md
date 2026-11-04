@@ -15,7 +15,9 @@ const START_PAGE = "https://lit.link/1426c5c6-c218-4fc8-8663-afaba1ef63c5"
 const SITE_ALL = "https://lit.link/" 
 const SITE_FILE = "1426c5c6-c218-4fc8-8663-afaba1ef63c5"
 
-addEventListener('fetch', event => { event.respondWith(fetchAndApply(event.request))})
+addEventListener('fetch', event => {
+  event.respondWith(fetchAndApply(event.request))
+})
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,6 +27,7 @@ const corsHeaders = {
 
 function handleOptions(request) {
   console.log('start handleOptions\n')
+
   if (request.headers.get("Origin") !== null &&
     request.headers.get("Access-Control-Request-Method") !== null &&
     request.headers.get("Access-Control-Request-Headers") !== null) {
@@ -42,33 +45,34 @@ function handleOptions(request) {
 
 async function fetchAndApply(request) {
   // console.log('start fetchAndApply\n');
-
   if (request.method === "OPTIONS") {return handleOptions(request)}
  /* url.pathname を使う */
   let url = new URL(request.url)
-  let response
+  let response4
+  let response5
 
   if (url.pathname=='/' ) {
     // domain名だけの場合、自分のURLに強制追加.
     // 仕様的に から文字列 '' や nullではなく、'/'になるらしい。
-    response = await fetch(`${SITE_ALL}/${SITE_FILE}`, {
+    response4 = await fetch(`${SITE_ALL}/${SITE_FILE}`, {
       body: request.body, // must match 'Content-Type' header
       headers: request.headers,
       method: request.method, // *GET, POST, PUT, DELETE, etc.
     })
-    response.headers.set("Access-Control-Allow-Origin", "*")
-    return response
+    response5 = new Response(response4.body, response4)
+    response5.headers.set("Access-Control-Allow-Origin", "*")
+    return response5
   } else {
-    response = await fetch(`${SITE_ALL}/${url.pathname}`, {
+    response4 = await fetch(`${SITE_ALL}/${url.pathname}`, {
       body: request.body, // must match 'Content-Type' header
       headers: request.headers,
       method: request.method, // *GET, POST, PUT, DELETE, etc.
     })
-    response = new Response(response.body, response);
+    response5 = new Response(response4.body, response4);
     // URLの書き換え。
   }
-  response.headers.set("Access-Control-Allow-Origin", "*")
-  return response
+  response5.headers.set("Access-Control-Allow-Origin", "*")
+  return response5
 }
 
 class ElementHandler {
