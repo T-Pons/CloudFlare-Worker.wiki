@@ -31,14 +31,14 @@ function handleOptions(request) {
     request.headers.get("Access-Control-Request-Method") !== null &&
     request.headers.get("Access-Control-Request-Headers") !== null) {
     // Handle CORS pre-flight request.
-    var response2 = new Response(JSON.stringify(data), {headers: { "Content-Type": "application/json", }, });
-    response2.headers.set("Access-Control-Allow-Origin", "*");　
-    return response2 ;
+    var response2 = new Response(JSON.stringify(data), {headers: { "Content-Type": "application/json", }, })
+    response2.headers.set("Access-Control-Allow-Origin", "*")
+    return response2
   } else {
     // Handle standard OPTIONS request.
-    var response3 = new Response(null, {headers: { "Allow": "GET, HEAD, POST, PUT, OPTIONS", }, });
-    response3.headers.set("Access-Control-Allow-Origin", "*");　
-    return response3;
+    var response3 = new Response(null, {headers: { "Allow": "GET, HEAD, POST, PUT, OPTIONS", }, })
+    response3.headers.set("Access-Control-Allow-Origin", "*")
+    return response3
   }
 }
 
@@ -58,6 +58,7 @@ async function fetchAndApply(request) {
       headers: request.headers,
       method: request.method, // *GET, POST, PUT, DELETE, etc.
     })
+    response.headers.set("Access-Control-Allow-Origin", "*")
     return response
   } else {
     response = await fetch(`${SITE_ALL}/${url.pathname}`, {
